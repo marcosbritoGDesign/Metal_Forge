@@ -2053,7 +2053,7 @@ window.__FAKES=FAKES;
 const fSave=()=>{const o={};FAKES.forEach(f=>{o[f.n]=f.e});localStorage.setItem('mrkf2',JSON.stringify(o))};
 (()=>{try{const o=JSON.parse(localStorage.getItem('mrkf2')||'null');if(o)FAKES.forEach(f=>{if(typeof o[f.n]=='number')f.e=o[f.n]})}catch(e){}})();
 const PCT=[[6,3,1],[5.1,2.55,.85],[4.335,2.1675,.7225],[3.68475,1.84238,.61413],[3.13204,1.56602,.52201],[2.66223,1.33112,.44371],[2.2629,1.13145,.37715],[1.92346,.96173,.32058],[1.63494,.81747,.27249]];
-const eloD=es=>{const L=[0,0,0,0,0];for(let j=2;j<5;j++){const e=es[j]||0;L[j]=Math.floor(e*PCT[tierOf(e)][4-j]/100)}const t=L[2]+L[3]+L[4],g2=Math.floor(t*.4);return[t-g2,g2,-L[2],-L[3],-L[4]]};
+const eloD=es=>{const L=[0,0,0,0,0];for(let j=2;j<5;j++){const e=es[j]||0;L[j]=Math.floor(e*PCT[tierOf(e)][4-j]/100)}const t=L[2]+L[3]+L[4];return[Math.floor(t*.7),Math.floor(t*.3),-L[2],-L[3],-L[4]]};
 window.__eloD=eloD;
 function rkSim(){const now=Date.now(),last=+localStorage.getItem('mrkft')||0;if(!last){OSI.call(localStorage,'mrkft',String(now));return}const n=Math.min(48,Math.floor((now-last)/36e5));if(n<=0)return;
 for(let i=0;i<n;i++){const a=FAKES[Math.floor(Math.random()*FAKES.length)],g=FAKES.slice().sort((x,y)=>Math.abs(x.e-a.e)-Math.abs(y.e-a.e)).slice(0,5);const o=g.map(f=>({f,k:f.e+Math.random()*300})).sort((x,y)=>y.k-x.k).map(x=>x.f),d=eloD(o.map(f=>f.e));o.forEach((f,j)=>{f.e=Math.max(0,f.e+d[j])})}
